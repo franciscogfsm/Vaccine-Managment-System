@@ -1,34 +1,38 @@
 <div align="center">
 
+<img src="docs/assets/banner.svg" width="820" alt="Vaccine Manager: batches and inoculations from the command line">
+
 # Vaccine Management System
 
-Vaccine batches and inoculations, from the command line. IAED 2024/2025.
+**Vaccine batches and inoculations, from the command line.**
 
-<img src="https://img.shields.io/badge/C-A8B9CC?style=flat&logo=c&logoColor=black" alt="C">
-<img src="https://img.shields.io/badge/Built_at-IST-009DE0?style=flat" alt="Built at">
+Add batches, give doses from the batch that expires first, move the clock forward<br>
+and watch stock expire. Fast hash tables, zero global variables, errors in English or Portuguese.
+
+[![Stars](https://img.shields.io/github/stars/franciscogfsm/Vaccine-Managment-System?style=flat&color=E3B341)](https://github.com/franciscogfsm/Vaccine-Managment-System/stargazers)
+[![Licence](https://img.shields.io/github/license/franciscogfsm/Vaccine-Managment-System?style=flat&label=licence&color=A42E2B)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/franciscogfsm/Vaccine-Managment-System?style=flat&label=updated&color=2EA043)](https://github.com/franciscogfsm/Vaccine-Managment-System/commits)
+[![Top language](https://img.shields.io/github/languages/top/franciscogfsm/Vaccine-Managment-System?style=flat&color=0969DA)](https://github.com/franciscogfsm/Vaccine-Managment-System)
+[![Built at IST](https://img.shields.io/badge/built%20at-T%C3%A9cnico%20Lisboa-009DE0?style=flat)](https://tecnico.ulisboa.pt)
+
+<sub>Introdução aos Algoritmos e Estruturas de Dados 2024/2025 · Instituto Superior Técnico</sub>
 
 </div>
 
-<br>
-
-A command-line system that manages vaccine batches and the doses given to each person. It was the
-project for Introdução aos Algoritmos e Estruturas de Dados at Instituto Superior Técnico.
-
 ## What it does
 
-- Adds vaccine batches with a unique batch id, an expiry date and a number of doses
-- Applies a dose to a person from the batch with the earliest date
-- Removes batches and deletes inoculation records
-- Lists vaccines, filtered by name, and inoculations
-- Moves the simulated date forward, so batches expire
-- Accepts names with spaces, quoted or not
-- Prints errors in English, or in Portuguese with the `pt` argument
-- Uses no global variables
+- **Batches.** Each has a unique id, a vaccine name, an expiry date and a number of doses.
+- **Smart dosing.** A dose always comes from the valid batch with the earliest date.
+- **Records.** Every inoculation is kept per person and can be listed or deleted.
+- **Simulated time.** Move the date forward and expired batches stop being used.
+- **Friendly input.** Names with spaces, quoted or not.
+- **Two languages.** Run with `pt` for Portuguese error messages.
+- **No globals.** All state is passed explicitly.
 
 ## Commands
 
 | Command | Action |
-|---|---|
+| --- | --- |
 | `c` | Add a vaccine batch |
 | `l` | List vaccines, all or by name |
 | `a` | Apply a dose to a person |
@@ -38,7 +42,7 @@ project for Introdução aos Algoritmos e Estruturas de Dados at Instituto Super
 | `t` | Advance the simulated date |
 | `q` | Quit |
 
-## Build and run
+## Run it
 
 ```bash
 gcc -O3 -Wall -Wextra -Werror -Wno-unused-result -o proj *.c
@@ -46,7 +50,7 @@ gcc -O3 -Wall -Wextra -Werror -Wno-unused-result -o proj *.c
 ./proj pt       # Portuguese messages
 ```
 
-The public tests are in `public-tests/`; run them with its `Makefile`.
+The course's public tests are in [`public-tests/`](public-tests); run them with its `Makefile`.
 
 ## Layout
 
@@ -60,3 +64,7 @@ functions.c            dates, parsing, validation
 structs.h constants.h  shared types and limits
 public-tests/          course test inputs and expected outputs
 ```
+
+## Licence
+
+[MIT](LICENSE) © Francisco Martins. The tests in `public-tests/` were provided by the course.
